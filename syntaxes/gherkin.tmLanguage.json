@@ -1,0 +1,99 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Gherkin",
+  "scopeName": "text.gherkin.feature",
+  "fileTypes": ["feature"],
+  "patterns": [
+    { "include": "#language-comment" },
+    { "include": "#comment" },
+    { "include": "#tag" },
+    { "include": "#doc-string" },
+    { "include": "#table" },
+    { "include": "#section" },
+    { "include": "#step" }
+  ],
+  "repository": {
+    "language-comment": {
+      "match": "^\\s*(#)\\s*(language)\\s*(:)\\s*([\\w-]+)",
+      "captures": {
+        "0": { "name": "comment.line.number-sign.gherkin" },
+        "2": { "name": "keyword.other.language.gherkin" },
+        "4": { "name": "constant.language.gherkin" }
+      }
+    },
+    "comment": {
+      "match": "^\\s*#.*$",
+      "name": "comment.line.number-sign.gherkin"
+    },
+    "tag": {
+      "match": "(?<=^|\\s)@[^\\s@#]+",
+      "name": "entity.name.tag.gherkin"
+    },
+    "doc-string": {
+      "begin": "^\\s*(\"\"\"|```)(\\S*)\\s*$",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.string.begin.gherkin" },
+        "2": { "name": "storage.type.content-type.gherkin" }
+      },
+      "end": "^\\s*\\1\\s*$",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.gherkin" }
+      },
+      "contentName": "string.quoted.docstring.gherkin",
+      "patterns": [{ "include": "#outline-placeholder" }]
+    },
+    "table": {
+      "begin": "^\\s*(?=\\|)",
+      "end": "$",
+      "name": "meta.table.gherkin",
+      "patterns": [
+        { "match": "\\|", "name": "punctuation.separator.table.gherkin" },
+        { "include": "#outline-placeholder" },
+        { "match": "(?<=\\|)\\s*-?\\d+(?:[.,]\\d+)?\\s*(?=\\|)", "name": "constant.numeric.gherkin" },
+        { "match": "[^|]+", "name": "string.unquoted.table-cell.gherkin" }
+      ]
+    },
+    "section": {
+      "match": "^\\s*(Feature|Business Need|Ability|Functionaliteit|Background|Achtergrond|Rule|Regel|Scenario Outline|Scenario Template|Abstract Scenario|Scenario|Example|Voorbeeld|Examples|Scenarios|Voorbeelden)(:)(.*)$",
+      "captures": {
+        "1": { "name": "keyword.control.section.gherkin" },
+        "2": { "name": "punctuation.separator.key-value.gherkin" },
+        "3": { "name": "entity.name.section.gherkin" }
+      }
+    },
+    "step": {
+      "begin": "^\\s*(Given|When|Then|And|But|Gegeven|Stel|Als|Wanneer|Dan|En|Maar|\\*)(?= )",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.step.gherkin" }
+      },
+      "end": "$",
+      "name": "meta.step.gherkin",
+      "patterns": [
+        { "include": "#outline-placeholder" },
+        { "include": "#double-quoted" },
+        { "include": "#single-quoted" },
+        { "match": "(?<![\\w.])-?\\d+(?:[.,]\\d+)?(?![\\w.])", "name": "constant.numeric.gherkin" }
+      ]
+    },
+    "double-quoted": {
+      "begin": "\"",
+      "end": "\"|$",
+      "name": "string.quoted.double.gherkin",
+      "patterns": [{ "include": "#outline-placeholder" }]
+    },
+    "single-quoted": {
+      "begin": "(?<![\\w])'",
+      "end": "'|$",
+      "name": "string.quoted.single.gherkin",
+      "patterns": [{ "include": "#outline-placeholder" }]
+    },
+    "outline-placeholder": {
+      "match": "(<)([^<>\\s][^<>]*)(>)",
+      "captures": {
+        "0": { "name": "variable.other.placeholder.gherkin" },
+        "1": { "name": "punctuation.definition.placeholder.begin.gherkin" },
+        "3": { "name": "punctuation.definition.placeholder.end.gherkin" }
+      }
+    }
+  }
+}

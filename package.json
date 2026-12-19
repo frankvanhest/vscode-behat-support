@@ -1,0 +1,145 @@
+{
+  "name": "behat-support",
+  "displayName": "Behat Support",
+  "description": "Gherkin highlighting, go to step definition and undefined step detection for Behat 4 projects.",
+  "version": "0.2.0",
+  "publisher": "frankvanhest",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/frankvanhest/vscode-behat-support.git"
+  },
+  "bugs": {
+    "url": "https://github.com/frankvanhest/vscode-behat-support/issues"
+  },
+  "homepage": "https://github.com/frankvanhest/vscode-behat-support#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Testing"
+  ],
+  "keywords": [
+    "behat",
+    "gherkin",
+    "bdd",
+    "php",
+    "feature"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:gherkin",
+    "workspaceContains:**/behat.php",
+    "workspaceContains:**/behat.dist.php"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "gherkin",
+        "aliases": [
+          "Gherkin",
+          "Behat feature"
+        ],
+        "extensions": [
+          ".feature"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "gherkin",
+        "scopeName": "text.gherkin.feature",
+        "path": "./syntaxes/gherkin.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "behat.reindex",
+        "title": "Behat: Re-index step definitions and suites"
+      }
+    ],
+    "configuration": {
+      "title": "Behat",
+      "properties": {
+        "behat.suites.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Read the suites from behat.php / behat.dist.php (by running it with PHP) and report undefined and ambiguous steps per suite, like Behat does."
+        },
+        "behat.php.command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "php"
+          ],
+          "scope": "resource",
+          "markdownDescription": "Command that runs PHP with the project root as working directory; the script is sent on stdin. For PHP inside Docker use for example `[\"docker\", \"exec\", \"-i\", \"my-php-container\", \"php\"]` (add `\"-w\", \"/app\"` if the container's working directory is not the project root). `${workspaceFolder}` is replaced by the folder path."
+        },
+        "behat.configFile": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "Behat configuration file relative to the workspace folder. Empty: `behat.php`, then `behat.dist.php`."
+        },
+        "behat.profile": {
+          "type": "string",
+          "default": "default",
+          "scope": "resource",
+          "description": "Behat profile whose suites are used. Named profiles inherit the suites of the default profile, like in Behat."
+        },
+        "behat.stepDefinitions.include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/*.php"
+          ],
+          "description": "Glob patterns of PHP files that are searched for #[Given], #[When] and #[Then] step definitions."
+        },
+        "behat.stepDefinitions.exclude": {
+          "type": "string",
+          "default": "**/{vendor,node_modules,var,.git}/**",
+          "description": "Glob pattern of files to skip. Include patterns that point into vendor/ explicitly (e.g. vendor/acme/contexts/**/*.php) are not affected by this exclude."
+        },
+        "behat.diagnostics.undefinedSteps": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a warning for steps without a matching step definition."
+        },
+        "behat.diagnostics.ambiguousSteps": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show an error for steps that match more than one step definition."
+        }
+      }
+    },
+    "semanticTokenScopes": [
+      {
+        "language": "gherkin",
+        "scopes": {
+          "parameter": [
+            "variable.parameter.step.gherkin"
+          ]
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "test": "npm run compile && node --test \"out/test/unit/*.test.js\"",
+    "package": "npm run compile && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.6.0"
+  }
+}

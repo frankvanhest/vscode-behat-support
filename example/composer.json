@@ -1,0 +1,16 @@
+{
+    "name": "example/behat-shop",
+    "description": "Behat 4 example project for testing the VS Code extension",
+    "type": "project",
+    "require-dev": {
+        "behat/behat": "^4.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\Behat\\": "tests/Behat/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

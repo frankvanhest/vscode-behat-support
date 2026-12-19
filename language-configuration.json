@@ -1,0 +1,25 @@
+{
+  "comments": {
+    "lineComment": "#"
+  },
+  "brackets": [
+    ["<", ">"]
+  ],
+  "autoClosingPairs": [
+    { "open": "\"", "close": "\"", "notIn": ["string"] },
+    { "open": "'", "close": "'", "notIn": ["string"] },
+    { "open": "<", "close": ">" }
+  ],
+  "surroundingPairs": [
+    ["\"", "\""],
+    ["'", "'"],
+    ["<", ">"]
+  ],
+  "folding": {
+    "offSide": true
+  },
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(Feature|Functionaliteit|Background|Achtergrond|Rule|Regel|Scenario|Example|Voorbeeld|Scenario Outline|Scenario Template|Abstract Scenario|Examples|Scenarios|Voorbeelden):.*$",
+    "decreaseIndentPattern": "^$"
+  }
+}
